@@ -1,4 +1,4 @@
 # -
 создаю самый новомодный розовый калькулятор    
 
-[🦄 Открыть калькулятор с поняшками](https://kristina-poniashka2008.github.io/-/)
+[🦄 Открыть калькулятор с поняшками](https://kristina-poniashka2008.github.io/-/?v=ponies-2)
