@@ -2,47 +2,76 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Калькулятор с поняшками 🦄</title>
-    <!-- Подключаем наш файл со стилями -->
+    <link rel="preload" href="assets/ponies.png" as="image">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-
-    <!-- Главный домик-калькулятор -->
-    <div class="calculator">
-        <h1>Магический Калькулятор 🦄</h1>
-        
-        <!-- Экран, где будут появляться цифры -->
-        <div id="calculator-screen">0</div>
-        
-        <!-- Кнопочки калькулятора -->
-        <div class="buttons-grid">
-            <button class="btn" onclick="appendToScreen('7')">7</button>
-            <button class="btn" onclick="appendToScreen('8')">8</button>
-            <button class="btn" onclick="appendToScreen('9')">9</button>
-            <button class="btn operator" onclick="setOperation('+')">+</button>
-            
-            <button class="btn" onclick="appendToScreen('4')">4</button>
-            <button class="btn" onclick="appendToScreen('5')">5</button>
-            <button class="btn" onclick="appendToScreen('6')">6</button>
-            <button class="btn operator" onclick="setOperation('-')">-</button>
-            
-            <button class="btn" onclick="appendToScreen('1')">1</button>
-            <button class="btn" onclick="appendToScreen('2')">2</button>
-            <button class="btn" onclick="appendToScreen('3')">3</button>
-            <button class="btn operator" onclick="setOperation('*')">*</button>
-            
-            <button class="btn" onclick="appendToScreen('0')">0</button>
-            <button class="btn" onclick="appendToScreen('.')">.</button>
-            <button class="btn" onclick="clearScreen()">C</button>
-             <button class="btn" onclick="deleteChar()">⌫</button>
-            <button class="btn operator" onclick="setOperation('/')">/</button>
-            
-            <button class="btn equal" onclick="calculate()">=</button>
-        </div>
+    <div class="pony-garden" aria-hidden="true">
+        <span class="garden-pony pony mint"></span>
+        <span class="garden-pony pony peach"></span>
+        <span class="garden-pony pony lavender"></span>
+        <span class="garden-pony pony rose"></span>
+        <span class="garden-pony pony rose"></span>
+        <span class="garden-pony pony mint"></span>
+        <span class="garden-pony pony lavender"></span>
+        <span class="garden-pony pony peach"></span>
     </div>
+    <main class="calculator">
+        <div class="pony-crown" aria-hidden="true">
+            <span class="pony mint"></span>
+            <span class="pony rose"></span>
+            <span class="pony peach"></span>
+        </div>
+        <h1>Магический калькулятор</h1>
 
-    <!-- Подключаем наш файл со скриптами -->
-    <script src="script.js"></script>
+        <div class="display">
+            <div class="display-top">
+                <div id="calculator-expression" class="expression"></div>
+                <div class="intro-team" aria-hidden="true">
+                    <span class="pony lavender"></span>
+                    <span class="pony rose"></span>
+                    <span class="pony lavender"></span>
+                </div>
+            </div>
+            <div class="result-line">
+                <div class="answer">
+                    <span class="answer-team" aria-hidden="true">
+                        <span class="pony lavender"></span>
+                        <span class="pony rose"></span>
+                    </span>
+                    <output id="calculator-screen" aria-label="Экран калькулятора">0</output>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons-grid">
+            <button type="button" class="btn utility" data-key="clear" aria-label="Сбросить">C</button>
+            <button type="button" class="btn utility" data-key="delete" aria-label="Удалить последний символ">⌫</button>
+            <button type="button" class="btn utility" data-key="sign" aria-label="Сменить знак">±</button>
+            <button type="button" class="btn operator" data-key="/" aria-label="Разделить" aria-pressed="false">÷</button>
+
+            <button type="button" class="btn" data-key="7">7</button>
+            <button type="button" class="btn" data-key="8">8</button>
+            <button type="button" class="btn" data-key="9">9</button>
+            <button type="button" class="btn operator" data-key="*" aria-label="Умножить" aria-pressed="false">×</button>
+
+            <button type="button" class="btn" data-key="4">4</button>
+            <button type="button" class="btn" data-key="5">5</button>
+            <button type="button" class="btn" data-key="6">6</button>
+            <button type="button" class="btn operator" data-key="-" aria-label="Вычесть" aria-pressed="false">−</button>
+
+            <button type="button" class="btn" data-key="1">1</button>
+            <button type="button" class="btn" data-key="2">2</button>
+            <button type="button" class="btn" data-key="3">3</button>
+            <button type="button" class="btn operator" data-key="+" aria-label="Сложить" aria-pressed="false">+</button>
+
+            <button type="button" class="btn zero" data-key="0">0</button>
+            <button type="button" class="btn" data-key="." aria-label="Десятичный разделитель">,</button>
+            <button type="button" class="btn equal" data-key="=" aria-label="Вычислить">=</button>
+        </div>
+    </main>
 </body>
 </html>

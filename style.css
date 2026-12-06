@@ -1,150 +1,290 @@
-/* Основной фон всей страницы с пастельно-розовым оттенком */
+:root {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    color: #4a243b;
+    background: #fcebfa;
+}
+
 body {
-    background-color: #ffe6f2;
-    font-family: 'Arial', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
     margin: 0;
+    padding: clamp(20px, 5vw, 48px) 16px;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 18% 21%, #ffd1ed 0, transparent 40%),
+        radial-gradient(ellipse at 82% 24%, #e1d7ff 0, transparent 43%),
+        radial-gradient(ellipse at 79% 87%, #ffdfd3 0, transparent 42%),
+        radial-gradient(ellipse at 27% 86%, #dcd7ff 0, transparent 45%),
+        #fff1f8;
 }
 
-/* Контейнер калькулятора — уютный домик для поняшек */
 .calculator {
-    background-color: #ffffff;
-    padding: 20px;
-    border-radius: 20px;
-    box-shadow: 0 8px 20px rgba(255, 182, 193, 0.5);
-    border: 3px solid #ffb3de;
-    width: 260px;
+    position: relative;
+    box-sizing: border-box;
+    width: min(100%, 390px);
+    padding: clamp(14px, 5vw, 24px);
+    border: 2px solid #fff9fd;
+    border-radius: 30px;
+    background: linear-gradient(155deg, #ffedf7, #fff8fd 53%, #f8eaff);
+    box-shadow: 0 18px 56px #7f3b8c2b, 0 2px 0 #eac0e7, inset 0 0 0 1px #f7cbe9;
 }
 
-/* Заголовок с настроением */
 h1 {
-    font-size: 16px;
-    color: #ff66b2;
+    margin: 0 0 16px;
+    color: #78265e;
+    font-size: clamp(18px, 5vw, 25px);
+    letter-spacing: -0.035em;
     text-align: center;
-    margin-top: 0;
-    margin-bottom: 15px;
 }
 
-/* Экран калькулятора — дисплей для магии чисел */
-#calculator-screen {
-    background-color: #fff0f5;
-    color: #d63384;
-    font-size: 24px;
-    font-weight: bold;
-    text-align: right;
-    padding: 10px 15px;
-    border-radius: 10px;
-    border: 2px solid #ffb3de;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-}
-/* Сетка для кнопок калькулятора */
-.buttons-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+.pony {
+    display: block;
+    flex: none;
+    width: var(--pony-size, 52px);
+    aspect-ratio: 1;
+    background: url("assets/ponies.png") no-repeat;
+    background-size: 200% 200%;
 }
 
-/* Красивые кнопочки-поняшки */
-.btn {
-    background-color: #fff0f5;
-    color: #ff66b2;
-    border: 2px solid #ffb3de;
-    border-radius: 12px;
-    padding: 15px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
+.pony.rose { background-position: left top; }
+.pony.lavender { background-position: right top; }
+.pony.mint { background-position: left bottom; }
+.pony.peach { background-position: right bottom; }
+
+.pony-garden {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, #fff9 0 2px, transparent 3px) 12px 20px / 70px 70px,
+        radial-gradient(circle, #c785bc34 0 1px, transparent 2px) 28px 40px / 94px 94px;
 }
 
-/* Эффект при наведении мышкой на кнопочку */
-.btn:hover {
-    background-color: #ffb3de;
-    color: #ffffff;
-}
-/* Особый стиль для кнопки равно (=) */
-.btn.equal {
-    background-color: #ff66b2;
-    color: #ffffff;
-    border: 2px solid #d63384;
-    grid-column: span 3; /* Делаем кнопку широкой на всю строку */
+.garden-pony {
+    --pony-size: clamp(64px, 13vw, 174px);
+    position: absolute;
+    filter: drop-shadow(0 10px 15px #8f3a7b27);
 }
 
-/* Эффект при наведении на кнопку равно */
-.btn.equal:hover {
-    background-color: #d63384;
-}
-/* Дополнительные эффекты для кнопок */
-.btn.operator:hover {
-    background-color: #ff99cc;
-    transform: scale(1.05);
-}
+.garden-pony:nth-child(1) { inset: 5% auto auto 7%; transform: rotate(-12deg); }
+.garden-pony:nth-child(2) { inset: 7% 8% auto auto; transform: rotate(12deg); }
+.garden-pony:nth-child(3) { inset: 36% 16% auto auto; transform: rotate(-11deg); }
+.garden-pony:nth-child(4) { inset: 38% auto auto 14%; transform: scaleX(-1) rotate(-8deg); }
+.garden-pony:nth-child(5) { inset: auto 5% 11% auto; transform: rotate(-15deg); }
+.garden-pony:nth-child(6) { inset: auto 25% 7% auto; transform: rotate(9deg) scale(0.7); }
+.garden-pony:nth-child(7) { inset: auto auto 9% 5%; transform: scaleX(-1) rotate(9deg); }
+.garden-pony:nth-child(8) { inset: auto auto 6% 25%; transform: scaleX(-1) rotate(9deg) scale(0.7); }
 
-.btn.equal:hover {
-    background-color: #ff3385;
-    transform: scale(1.05);
-}
-#calculator-screen {
-    background-color: #fff0f5;
-    border: 2px solid #ffb3de;
-    border-radius: 12px;
-    padding: 15px;
-    font-size: 28px;
-    text-align: right;
-    color: #4a4a4a;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
-}
-/* Эффект при нажатии на любую кнопку */
-.btn:active {
-    transform: scale(0.95);
-    background-color: #ffb3de;
-}
-/* Добавляем мягкую тень и градиент для карточки калькулятора */
-.calculator {
-    background: linear-gradient(135deg, #ffe6f2, #fff0f5);
-    box-shadow: 0 10px 25px rgba(255, 102, 178, 0.2);
-}
-/* Оформление фона страницы и заголовка */
-body {
-    background-color: #fff0f5;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.pony-crown {
+    --pony-size: clamp(45px, 15vw, 66px);
     display: flex;
+    align-items: flex-end;
     justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
+    gap: 5px;
+    margin: -4px 0 2px;
 }
 
-.calculator h1 {
-    color: #ff66b2;
-    font-size: 22px;
-    text-align: center;
-    margin-bottom: 20px;
+.pony-crown .mint { transform: rotate(-9deg); }
+.pony-crown .rose { transform: translateY(-4px) scale(1.13); }
+.pony-crown .peach { transform: rotate(9deg); }
+
+.display {
+    margin-bottom: 14px;
+    overflow: hidden;
+    padding: 6px 12px 9px;
+    border: 1px solid #efb4dc;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff8fc, #ffffff);
+    box-shadow: inset 0 2px 4px #b9609514;
+    text-align: right;
+    overflow-wrap: anywhere;
 }
-/* Настройка сетки для кнопок калькулятора */
+
+.display-top {
+    position: relative;
+    min-height: 31px;
+}
+
+.expression {
+    padding-top: 6px;
+    color: #795469;
+    font-size: 14px;
+}
+
+.intro-team,
+.answer-team {
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.intro-team {
+    --pony-size: 35px;
+    position: absolute;
+    left: 100%;
+    bottom: -3px;
+    visibility: hidden;
+    animation: gallop-across 2.45s 0.15s linear both;
+}
+
+.display.is-interacting .intro-team {
+    display: none;
+}
+
+.result-line {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.answer {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.answer-team {
+    --pony-size: 33px;
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    translate: 0 -50%;
+    visibility: hidden;
+}
+
+.answer-team::after {
+    content: "";
+    width: 10px;
+    margin-right: 3px;
+    border-bottom: 2px dashed #b65691;
+}
+
+.answer.is-delivering {
+    animation: deliver-answer 850ms cubic-bezier(0.22, 0.73, 0.24, 1) both;
+}
+
+.answer.is-delivering .answer-team {
+    animation: show-team 850ms linear both;
+}
+
+.intro-team .pony,
+.answer.is-delivering .pony {
+    animation: pony-stride 230ms ease-in-out 11 alternate;
+}
+
+.answer.is-delivering .pony {
+    animation-iteration-count: 4;
+}
+
+.intro-team .pony:nth-child(2),
+.answer.is-delivering .pony:nth-child(2) { animation-delay: -115ms; }
+
+@keyframes gallop-across {
+    from { left: 100%; transform: translateX(14px); visibility: visible; }
+    to { left: 0; transform: translateX(calc(-100% - 14px)); visibility: hidden; }
+}
+
+@keyframes pony-stride {
+    from { transform: translateY(2px) rotate(6deg) scaleY(0.93); }
+    to { transform: translateY(-4px) rotate(-7deg); }
+}
+
+@keyframes deliver-answer {
+    from { transform: translateX(calc(100% + 15rem)); }
+    to { transform: translateX(0); }
+}
+
+@keyframes show-team {
+    0%, 69% { visibility: visible; opacity: 1; }
+    99% { visibility: visible; opacity: 0; }
+    100% { visibility: hidden; opacity: 0; }
+}
+
+#calculator-screen {
+    display: block;
+    font-size: clamp(22px, 7vw, 32px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
 .buttons-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
 }
-/* Базовый стиль для всех кнопок калькулятора */
+
 .btn {
-    background-color: #ffb3de;
-    border: none;
-    border-radius: 12px;
-    font-size: 18px;
-    color: #4a4a4a;
-    padding: 15px;
+    min-height: 48px;
+    padding: 4px;
+    border: 1px solid #efa0d0;
+    border-radius: 13px;
+    background: #ffdaee;
+    color: inherit;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
+    touch-action: manipulation;
+    box-shadow: 0 2px 0 #f1bbe0;
 }
-/* Специальное оформление для кнопки равно */
-.btn.equal {
-    background-color: #ff66b2;
-    color: white;
-    grid-column: span 4;
+
+.utility {
+    background: #fffafd;
+}
+
+.operator {
+    background: #eddefd;
+    border-color: #dac2f4;
+    box-shadow: 0 2px 0 #d9c2ee;
+}
+
+.btn:hover {
+    background: #ffb3de;
+}
+
+.btn:active {
+    box-shadow: inset 0 2px 4px #a9166433;
+}
+
+.btn:focus-visible {
+    outline: 2px solid #94205f;
+    outline-offset: 2px;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.equal,
+.operator[aria-pressed="true"] {
+    border-color: #94205f;
+    background: #a22370;
+    color: #fff;
+    box-shadow: 0 2px 0 #78154f;
+}
+
+.equal:hover,
+.operator[aria-pressed="true"]:hover {
+    background: #8e1457;
+}
+
+@media (max-width: 680px) {
+    .garden-pony:nth-child(1) { inset: 0 auto auto 0; }
+    .garden-pony:nth-child(2) { inset: 0 0 auto auto; }
+    .garden-pony:nth-child(5) { inset: auto 0 0 auto; }
+    .garden-pony:nth-child(7) { inset: auto auto 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-team,
+    .answer-team {
+        display: none;
+    }
+
+    .answer.is-delivering {
+        animation: none;
+    }
 }
